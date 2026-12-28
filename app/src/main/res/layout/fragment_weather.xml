@@ -1,10 +1,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent">
     <LinearLayout style="@style/Column">
-        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-            <ImageView android:id="@+id/sky" android:layout_width="match_parent"
-                android:layout_height="match_parent" android:contentDescription="@null" android:scaleType="fitXY" />
-            <LinearLayout style="@style/Column" android:paddingStart="22dp" android:paddingEnd="22dp" android:paddingTop="22dp"
+            <LinearLayout android:id="@+id/sky" style="@style/Column" android:paddingStart="22dp" android:paddingEnd="22dp" android:paddingTop="22dp"
                 android:minHeight="@dimen/hero" android:paddingBottom="115dp">
                 <LinearLayout style="@style/Row">
                     <TextView android:id="@+id/city" style="@style/Body.Bold.Title"
@@ -19,7 +16,6 @@
                 <TextView android:id="@+id/condition" style="@style/Body.Bold" />
                 <TextView android:id="@+id/feels" style="@style/Body" android:textSize="14sp" />
             </LinearLayout>
-        </FrameLayout>
         <LinearLayout style="@style/Column.Page" android:layout_marginTop="-30dp">
             <LinearLayout style="@style/Column.Card" android:id="@+id/forecast"
                 android:foreground="?attr/selectableItemBackground">

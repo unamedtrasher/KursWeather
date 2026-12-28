@@ -19,7 +19,7 @@ class WeatherFragment : WeatherScreen(R.layout.fragment_weather) {
             observe { state ->
                 val data = state.current ?: return@observe
                 val unit = state.unit
-                sky.setImageResource(data.conditions.art.sky)
+                sky.setBackgroundResource(data.conditions.art.sky)
                 city.text = data.city
                 temperature.text = unit.format(data.temperature)
                 condition.setText(data.conditions.art.title)

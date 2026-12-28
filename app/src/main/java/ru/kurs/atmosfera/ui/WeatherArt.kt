@@ -6,10 +6,10 @@ import ru.kurs.atmosfera.R
 import ru.kurs.atmosfera.domain.model.Conditions
 
 enum class WeatherArt(
-    @StringRes val title: Int,
-    @DrawableRes val sky: Int,
-    @DrawableRes val banner: Int,
-    @DrawableRes val symbol: Int
+    @param:StringRes val title: Int,
+    @param:DrawableRes val sky: Int,
+    @param:DrawableRes val banner: Int,
+    @param:DrawableRes val symbol: Int
 ) {
     PARTLY(R.string.partly, R.drawable.sky_0, R.drawable.city_0, R.drawable.wx_part),
     RAIN(R.string.rain, R.drawable.sky_1, R.drawable.city_1, R.drawable.wx_rain),
