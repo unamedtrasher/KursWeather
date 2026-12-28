@@ -1,0 +1,47 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout style="@style/Column">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/sky" android:layout_width="match_parent"
+                android:layout_height="match_parent" android:contentDescription="@null" android:scaleType="fitXY" />
+            <LinearLayout style="@style/Column" android:paddingStart="22dp" android:paddingEnd="22dp" android:paddingTop="22dp"
+                android:minHeight="@dimen/hero" android:paddingBottom="115dp">
+                <LinearLayout style="@style/Row">
+                    <TextView android:id="@+id/city" style="@style/Body.Bold.Title"
+                        android:drawableEnd="@drawable/ic_pin" />
+                    <Space android:layout_width="0dp" android:layout_weight="1" android:layout_height="1dp" />
+                    <TextView style="@style/Body.Small" android:background="@drawable/tint"
+                        android:padding="8dp" android:text="@string/demo" />
+                </LinearLayout>
+                <TextView style="@style/Body" android:text="@string/day" />
+                <TextView android:id="@+id/temperature" style="@style/Body" android:textSize="73sp"
+                    android:includeFontPadding="false" android:letterSpacing="-0.06" />
+                <TextView android:id="@+id/condition" style="@style/Body.Bold" />
+                <TextView android:id="@+id/feels" style="@style/Body" android:textSize="14sp" />
+            </LinearLayout>
+        </FrameLayout>
+        <LinearLayout style="@style/Column.Page" android:layout_marginTop="-30dp">
+            <LinearLayout style="@style/Column.Card" android:id="@+id/forecast"
+                android:foreground="?attr/selectableItemBackground">
+                <LinearLayout style="@style/Row">
+                    <TextView style="@style/Body.Bold" android:drawableStart="@drawable/ic_clock"
+                        android:text="@string/hourly" android:layout_width="0dp" android:layout_weight="1" />
+                    <TextView style="@style/Body.Small" android:textColor="@color/accent"
+                        android:text="@string/details" android:drawableEnd="@drawable/ic_next" />
+                </LinearLayout>
+                <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:scrollbars="none" android:layout_marginTop="12dp">
+                    <LinearLayout android:id="@+id/hours" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </HorizontalScrollView>
+            </LinearLayout>
+            <LinearLayout style="@style/Column.Card">
+                <LinearLayout style="@style/Row">
+                    <TextView style="@style/Body.Bold" android:drawableStart="@drawable/ic_cal"
+                        android:text="@string/today" android:layout_weight="1" android:layout_width="0dp" />
+                    <TextView android:id="@+id/range" style="@style/Body.Bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

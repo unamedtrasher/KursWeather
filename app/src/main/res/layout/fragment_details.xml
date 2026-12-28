@@ -1,0 +1,56 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout style="@style/Column.Page">
+        <LinearLayout style="@style/Row" android:layout_marginBottom="18dp">
+            <ImageButton android:id="@+id/back" android:layout_width="48dp" android:layout_height="48dp"
+                android:src="@drawable/ic_back" android:background="@drawable/card" android:contentDescription="@string/back" />
+            <LinearLayout style="@style/Column" android:layout_width="0dp" android:layout_weight="1" android:gravity="center">
+                <TextView android:id="@+id/city" style="@style/Body.Bold" android:textSize="21sp" />
+                <TextView style="@style/Body.Small" android:text="@string/day" />
+            </LinearLayout>
+            <TextView style="@style/Body.Small" android:text="@string/demo" />
+        </LinearLayout>
+        <LinearLayout style="@style/Row">
+            <LinearLayout style="@style/Column.Card" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_margin="4dp" android:padding="13dp">
+                <TextView style="@style/Body.Small" android:drawableStart="@drawable/ic_wind" android:text="@string/wind" />
+                <TextView android:id="@+id/wind" style="@style/Body.Bold" android:textSize="20sp"
+                    android:layout_marginTop="14dp" />
+            </LinearLayout>
+            <LinearLayout style="@style/Column.Card" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_margin="4dp" android:padding="13dp">
+                <TextView style="@style/Body.Small" android:drawableStart="@drawable/ic_drop" android:text="@string/humidity" />
+                <TextView android:id="@+id/humidity" style="@style/Body.Bold" android:textSize="20sp"
+                    android:layout_marginTop="14dp" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout style="@style/Row">
+            <LinearLayout style="@style/Column.Card" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_margin="4dp" android:padding="13dp">
+                <TextView style="@style/Body.Small" android:drawableStart="@drawable/ic_gauge" android:text="@string/pressure" />
+                <TextView android:id="@+id/pressure" style="@style/Body.Bold" android:textSize="20sp"
+                    android:layout_marginTop="14dp" />
+            </LinearLayout>
+            <LinearLayout style="@style/Column.Card" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_margin="4dp" android:padding="13dp">
+                <TextView style="@style/Body.Small" android:drawableStart="@drawable/ic_sun" android:text="@string/uv" />
+                <TextView android:id="@+id/uv" style="@style/Body.Bold" android:textSize="20sp"
+                    android:layout_marginTop="14dp" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout style="@style/Row">
+            <LinearLayout style="@style/Column.Card" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_margin="4dp" android:padding="13dp">
+                <TextView style="@style/Body.Small" android:drawableStart="@drawable/ic_sun" android:text="@string/sunrise" />
+                <TextView android:id="@+id/sunrise" style="@style/Body.Bold" android:textSize="20sp"
+                    android:layout_marginTop="14dp" />
+            </LinearLayout>
+            <LinearLayout style="@style/Column.Card" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_margin="4dp" android:padding="13dp">
+                <TextView style="@style/Body.Small" android:drawableStart="@drawable/ic_sun" android:text="@string/sunset" />
+                <TextView android:id="@+id/sunset" style="@style/Body.Bold" android:textSize="20sp"
+                    android:layout_marginTop="14dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

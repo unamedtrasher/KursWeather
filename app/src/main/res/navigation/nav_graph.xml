@@ -1,0 +1,16 @@
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph" app:startDestination="@id/weather">
+    <navigation android:id="@+id/weather" app:startDestination="@id/overview">
+        <fragment android:id="@+id/overview" android:name="ru.kurs.atmosfera.ui.weather.WeatherFragment"
+            android:label="@string/weather">
+            <action android:id="@+id/show_details" app:destination="@id/details" />
+        </fragment>
+        <fragment android:id="@+id/details" android:name="ru.kurs.atmosfera.ui.details.DetailsFragment"
+            android:label="@string/details" />
+    </navigation>
+    <fragment android:id="@+id/cities" android:name="ru.kurs.atmosfera.ui.cities.CitiesFragment"
+        android:label="@string/cities" />
+    <fragment android:id="@+id/settings" android:name="ru.kurs.atmosfera.ui.settings.SettingsFragment"
+        android:label="@string/settings" />
+</navigation>
