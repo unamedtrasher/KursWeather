@@ -26,7 +26,9 @@ fun WeatherResponse.toForecast(city: City): Forecast {
     val days = requireNotNull(byDay.time).mapIndexed { i, date ->
         Day(date, byDay.temperature_2m_min?.getOrNull(i)?.roundToInt(),
             byDay.temperature_2m_max?.getOrNull(i)?.roundToInt(),
-            byDay.weather_code?.getOrNull(i)?.conditions())
+            byDay.weather_code?.getOrNull(i)?.conditions(),
+            byDay.sunrise?.getOrNull(i)?.substringAfter('T'),
+            byDay.sunset?.getOrNull(i)?.substringAfter('T'))
     }
     val today = days.indexOfFirst { it.date == time.substringBefore('T') }
     require(today >= 0)
@@ -35,12 +37,23 @@ fun WeatherResponse.toForecast(city: City): Forecast {
     require(start >= 0)
     val temp = requireNotNull(now.temperature_2m).roundToInt()
     val sky = requireNotNull(now.weather_code).conditions()
-    val hours = (start until times.size).mapNotNull { i ->
+    val hours = times.indices.mapNotNull { i ->
         val stamp = times[i]
         val degrees = if (i == start) temp else byHour.temperature_2m?.getOrNull(i)?.roundToInt()
         val weather = if (i == start) sky else byHour.weather_code?.getOrNull(i)?.conditions()
-        if (degrees == null || weather == null) null
-        else Hour(stamp.substring(11, 13).toInt(), degrees, weather, stamp)
+        if (degrees == null) return@mapNotNull null
+        val current = i == start
+        Hour(
+            stamp.substring(11, 13).toInt(), degrees, weather ?: Conditions.UNKNOWN, stamp,
+            if (current) now.wind_speed_10m else byHour.wind_speed_10m?.getOrNull(i),
+            byHour.wind_direction_10m?.getOrNull(i)?.roundToInt(),
+            if (current) now.relative_humidity_2m else byHour.relative_humidity_2m?.getOrNull(i)?.roundToInt(),
+            byHour.dew_point_2m?.getOrNull(i)?.roundToInt(),
+            (if (current) now.surface_pressure else byHour.surface_pressure?.getOrNull(i))?.let { (it * 0.75006168).roundToInt() },
+            byHour.uv_index?.getOrNull(i)?.roundToInt(),
+            byHour.precipitation_probability?.getOrNull(i)?.roundToInt(),
+            (if (current) now.apparent_temperature else byHour.apparent_temperature?.getOrNull(i))?.roundToInt()
+        )
     }
     return Forecast(
         city.id, city.name, temp, requireNotNull(now.apparent_temperature).roundToInt(), sky,

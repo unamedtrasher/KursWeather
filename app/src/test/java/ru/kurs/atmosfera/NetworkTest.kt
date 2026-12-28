@@ -8,6 +8,7 @@ import ru.kurs.atmosfera.data.local.ForecastConverter
 import ru.kurs.atmosfera.data.CityDirectory
 import ru.kurs.atmosfera.data.OnlineWeatherRepository
 import ru.kurs.atmosfera.data.network.*
+import ru.kurs.atmosfera.domain.model.upcoming
 import ru.kurs.atmosfera.domain.model.City
 import ru.kurs.atmosfera.domain.model.Conditions
 
@@ -29,13 +30,32 @@ class NetworkTest {
     @Test
     fun mapsLocalMidnightAndMissingValues() {
         val forecast = response.toForecast(city)
-        assertEquals(listOf(23, 0), forecast.hours.map { it.hour })
-        assertEquals(-11, forecast.hours.first().temperature)
+        assertEquals(listOf(23, 0), forecast.upcoming().map { it.hour })
+        assertEquals(-11, forecast.upcoming().first().temperature)
         assertNull(forecast.days.last().minimum)
         assertEquals(Conditions.SNOW, forecast.conditions)
         assertEquals("08:30", forecast.sunrise)
         assertEquals("—", forecast.sunset)
         assertEquals(750, forecast.pressure)
+    }
+
+    @Test
+    fun extendedMetricsFollowSelectedHour() {
+        val forecast = response.copy(hourly = response.hourly!!.copy(
+            wind_speed_10m = listOf(null, null, 2.8),
+            relative_humidity_2m = listOf(null, null, 76.0),
+            surface_pressure = listOf(null, null, 1002.0),
+            dew_point_2m = listOf(null, null, -15.1),
+            precipitation_probability = listOf(null, null, 55.0)
+        )).toForecast(city)
+        val midnight = forecast.hours.last()
+        assertEquals(2.8, midnight.wind)
+        assertEquals(76, midnight.humidity)
+        assertEquals(752, midnight.pressure)
+        assertEquals(-15, midnight.dew)
+        assertEquals(55, midnight.precipitation)
+        assertEquals("08:30", forecast.days.first().sunrise)
+        assertNull(forecast.days.last().sunset)
     }
 
     @Test
