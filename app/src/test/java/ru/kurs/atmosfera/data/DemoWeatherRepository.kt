@@ -5,9 +5,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import ru.kurs.atmosfera.domain.model.Conditions
 import ru.kurs.atmosfera.domain.model.Forecast
 import ru.kurs.atmosfera.domain.model.Hour
-import ru.kurs.atmosfera.domain.repository.WeatherRepository
 
-class DemoWeatherRepository : WeatherRepository {
+class DemoWeatherRepository {
     private val samples = listOf(
         Forecast("izhevsk", "Ижевск", 23, 22, Conditions.PARTLY_CLOUDY, 14, 25,
             3.2, 54, 748, 4, "03:38", "21:15", hours(Conditions.PARTLY_CLOUDY, 23, 24, 25, 24, 22, 21)),
@@ -19,12 +18,11 @@ class DemoWeatherRepository : WeatherRepository {
             3.8, 63, 752, 3, "03:03", "20:31", hours(Conditions.CLOUDY, 21, 22, 23, 23, 21, 20))
     )
     private val selection = MutableStateFlow(samples.first().cityId)
-    override val forecasts = MutableStateFlow(samples).asStateFlow()
-    override val selectedId = selection.asStateFlow()
+    val forecasts = MutableStateFlow(samples).asStateFlow()
+    val selectedId = selection.asStateFlow()
 
-    override suspend fun refresh() = Unit
 
-    override fun select(cityId: String) {
+    fun select(cityId: String) {
         if (samples.any { it.cityId == cityId }) selection.value = cityId
     }
 

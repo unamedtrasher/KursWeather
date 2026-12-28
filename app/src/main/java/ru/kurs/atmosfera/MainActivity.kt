@@ -25,7 +25,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var nav: NavController
     val weather by lazy {
         val factory = viewModelFactory {
-            initializer { WeatherViewModel((application as AtmosferaApp).container.weather) }
+            initializer {
+                val container = (application as AtmosferaApp).container
+                WeatherViewModel(container.weather, container.preferences)
+            }
         }
         ViewModelProvider(this, factory)[WeatherViewModel::class.java]
     }
@@ -45,6 +48,11 @@ class MainActivity : AppCompatActivity() {
         binding.retry.setOnClickListener { weather.refresh() }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    weather.storageErrors.collect {
+                        android.widget.Toast.makeText(this@MainActivity, R.string.storage_error, android.widget.Toast.LENGTH_LONG).show()
+                    }
+                }
                 weather.state.collect { state ->
                     binding.host.isVisible = state.cities.isNotEmpty()
                     binding.bottom.isVisible = state.cities.isNotEmpty()

@@ -8,6 +8,7 @@ import ru.kurs.atmosfera.databinding.FragmentWeatherBinding
 import ru.kurs.atmosfera.databinding.HourItemBinding
 import ru.kurs.atmosfera.ui.WeatherScreen
 import ru.kurs.atmosfera.ui.art
+import ru.kurs.atmosfera.ui.Sync
 
 class WeatherFragment : WeatherScreen(R.layout.fragment_weather) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -20,7 +21,10 @@ class WeatherFragment : WeatherScreen(R.layout.fragment_weather) {
             observe { state ->
                 val data = state.current ?: return@observe
                 val unit = state.unit
+                val cached = state.sync != Sync.READY
                 day.text = localDate(data.localTime)
+                rangeLabel.text = if (cached) getString(R.string.cached_day, day.text.toString().substringBefore(","))
+                    else getString(R.string.today)
                 sky.setBackgroundResource(data.conditions.art.sky)
                 city.text = data.city
                 temperature.text = unit.format(data.temperature)
@@ -31,7 +35,7 @@ class WeatherFragment : WeatherScreen(R.layout.fragment_weather) {
                 data.hours.take(24).forEachIndexed { index, sample ->
                     with(HourItemBinding.inflate(layoutInflater, hours, true)) {
                         if (index == 0) root.setBackgroundResource(R.drawable.tint)
-                        time.text = if (index == 0) getString(R.string.now) else getString(R.string.hour, sample.hour)
+                        time.text = if (index == 0 && !cached) getString(R.string.now) else getString(R.string.hour, sample.hour)
                         icon.setImageResource(sample.conditions.art.symbol)
                         icon.contentDescription = getString(sample.conditions.art.title)
                         degrees.text = unit.format(sample.temperature)

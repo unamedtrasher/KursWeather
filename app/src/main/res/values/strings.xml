@@ -6,7 +6,7 @@
     <string name="settings">Настройки</string>
     <string name="retry">Повторить</string>
     <string name="offline">Не удалось загрузить прогноз. Проверьте подключение к интернету.</string>
-    <string name="stale">Не удалось обновить прогноз. Показаны предыдущие данные.</string>
+    <string name="stale">Не удалось обновить. Показан сохранённый прогноз.</string>
     <string name="refresh">Обновить</string>
     <string name="source">Open-Meteo</string>
     <string name="snow">Снег</string>
@@ -44,4 +44,9 @@
     <string name="source_body">Прогноз предоставляет Open-Meteo. Время указано для выбранного города. Для обновления нажмите «Обновить» на экране погоды.</string>
     <string name="back">Назад</string>
     <string name="selected">Выбранный город</string>
+    <string name="storage_error">Не удалось прочитать или сохранить настройки</string>
+    <string name="local_copy">Прогноз без интернета</string>
+    <string name="saved">Сохранено %1$s</string>
+    <string name="local_hint">Время устройства. При следующем запуске прогноз откроется даже без сети.</string>
+    <string name="cached_day">За %1$s</string>
 </resources>

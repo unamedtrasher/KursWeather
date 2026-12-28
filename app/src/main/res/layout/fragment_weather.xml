@@ -35,7 +35,7 @@
             <LinearLayout style="@style/Column.Card">
                 <LinearLayout style="@style/Row">
                     <TextView style="@style/Body.Bold" android:drawableStart="@drawable/ic_cal"
-                        android:text="@string/today" android:layout_weight="1" android:layout_width="0dp" />
+                        android:id="@+id/rangeLabel" android:text="@string/today" android:layout_weight="1" android:layout_width="0dp" />
                     <TextView android:id="@+id/range" style="@style/Body.Bold" />
                 </LinearLayout>
             </LinearLayout>

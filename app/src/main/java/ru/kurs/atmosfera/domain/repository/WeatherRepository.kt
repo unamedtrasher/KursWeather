@@ -3,9 +3,9 @@ package ru.kurs.atmosfera.domain.repository
 import kotlinx.coroutines.flow.StateFlow
 import ru.kurs.atmosfera.domain.model.Forecast
 
+data class Snapshot(val forecasts: List<Forecast> = emptyList(), val savedAt: Long = 0)
+
 interface WeatherRepository {
-    val forecasts: StateFlow<List<Forecast>>
-    val selectedId: StateFlow<String>
+    val snapshot: StateFlow<Snapshot>
     suspend fun refresh()
-    fun select(cityId: String)
 }

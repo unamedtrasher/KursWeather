@@ -22,11 +22,14 @@ abstract class WeatherScreen(@LayoutRes layout: Int) : Fragment(layout) {
         }
     }
 
+    protected fun savedTime(timestamp: Long): String =
+        java.text.SimpleDateFormat("dd.MM.yyyy, HH:mm", java.util.Locale.ROOT).format(java.util.Date(timestamp))
+
     protected fun localDate(time: String): String {
         val date = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm", java.util.Locale.ROOT).apply {
             timeZone = java.util.TimeZone.getTimeZone("UTC")
         }.parse(time) ?: return time
-        return java.text.SimpleDateFormat("d MMMM, HH:mm", java.util.Locale("ru")).apply {
+        return java.text.SimpleDateFormat("d MMMM, HH:mm", java.util.Locale.forLanguageTag("ru")).apply {
             timeZone = java.util.TimeZone.getTimeZone("UTC")
         }.format(date)
     }

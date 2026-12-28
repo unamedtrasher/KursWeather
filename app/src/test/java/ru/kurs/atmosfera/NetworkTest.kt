@@ -4,6 +4,7 @@ import com.google.gson.Gson
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Test
+import ru.kurs.atmosfera.data.local.ForecastConverter
 import ru.kurs.atmosfera.data.CityDirectory
 import ru.kurs.atmosfera.data.OnlineWeatherRepository
 import ru.kurs.atmosfera.data.network.*
@@ -40,15 +41,54 @@ class NetworkTest {
     @Test
     fun malformedUpdateKeepsPreviousForecast() = runBlocking {
         var result = List(4) { response }
-        val repo = OnlineWeatherRepository(object : OpenMeteoApi {
+        val dao = TestDao()
+        val api = object : OpenMeteoApi {
             override suspend fun forecast(latitude: String, longitude: String) = result
-        })
+        }
+        val repo = OnlineWeatherRepository(api, dao)
         repo.refresh()
-        repo.select("sochi")
-        result = emptyList()
+        val stored = repo.snapshot.value
+        assertEquals(4, stored.forecasts.size)
+        assertTrue(stored.savedAt > 0)
+        result = listOf(response, response, response.copy(current = null), response)
         assertTrue(runCatching { repo.refresh() }.isFailure)
-        assertEquals(4, repo.forecasts.value.size)
-        assertEquals("sochi", repo.selectedId.value)
+        assertEquals(stored, repo.snapshot.value)
+        assertEquals(stored.forecasts, dao.forecasts().map { it.forecast })
+    }
+
+    @Test
+    fun offlineRestartRestoresBeforeRequest() = runBlocking {
+        val dao = TestDao()
+        val online = object : OpenMeteoApi {
+            override suspend fun forecast(latitude: String, longitude: String) = List(4) { response }
+        }
+        val first = OnlineWeatherRepository(online, dao)
+        first.refresh()
+        lateinit var restarted: OnlineWeatherRepository
+        restarted = OnlineWeatherRepository(object : OpenMeteoApi {
+            override suspend fun forecast(latitude: String, longitude: String): List<WeatherResponse> {
+                assertEquals(first.snapshot.value, restarted.snapshot.value)
+                throw java.io.IOException()
+            }
+        }, dao)
+        assertTrue(runCatching { restarted.refresh() }.exceptionOrNull() is java.io.IOException)
+        assertEquals(first.snapshot.value, restarted.snapshot.value)
+    }
+
+    @Test
+    fun emptyCacheWithoutNetworkDoesNotInventValues() = runBlocking {
+        val repo = OnlineWeatherRepository(object : OpenMeteoApi {
+            override suspend fun forecast(latitude: String, longitude: String) = emptyList<WeatherResponse>()
+        }, TestDao())
+        assertTrue(runCatching { repo.refresh() }.isFailure)
+        assertTrue(repo.snapshot.value.forecasts.isEmpty())
+    }
+
+    @Test
+    fun serializedForecastPreservesNullableDaysAndHours() {
+        val converter = ForecastConverter()
+        val forecast = response.toForecast(city)
+        assertEquals(forecast, converter.decode(converter.encode(forecast)))
     }
 
     @Test

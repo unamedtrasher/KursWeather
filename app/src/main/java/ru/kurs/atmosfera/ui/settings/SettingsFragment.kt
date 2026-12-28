@@ -9,12 +9,17 @@ import ru.kurs.atmosfera.ui.WeatherScreen
 
 class SettingsFragment : WeatherScreen(R.layout.fragment_settings) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val units = FragmentSettingsBinding.bind(view).units
+        val binding = FragmentSettingsBinding.bind(view)
+        val units = binding.units
+        var rendering = false
         observe { state ->
+            binding.saved.text = getString(R.string.saved, savedTime(state.savedAt))
+            rendering = true
             units.check(if (state.unit == TemperatureUnit.CELSIUS) R.id.celsius else R.id.fahrenheit)
+            rendering = false
         }
         units.addOnButtonCheckedListener { _, id, checked ->
-            if (checked) {
+            if (checked && !rendering) {
                 model.setUnit(if (id == R.id.celsius) TemperatureUnit.CELSIUS else TemperatureUnit.FAHRENHEIT)
             }
         }

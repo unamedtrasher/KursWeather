@@ -21,5 +21,10 @@
             <TextView style="@style/Body" android:text="@string/source_body" android:textColor="@color/muted"
                 android:layout_marginTop="12dp" android:lineSpacingExtra="4dp" />
         </LinearLayout>
+        <LinearLayout style="@style/Column.Card">
+            <TextView style="@style/Body.Bold" android:drawableStart="@drawable/ic_clock" android:text="@string/local_copy" />
+            <TextView android:id="@+id/saved" style="@style/Body" android:layout_marginTop="10dp" />
+            <TextView style="@style/Body.Small" android:text="@string/local_hint" android:layout_marginTop="6dp" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>
