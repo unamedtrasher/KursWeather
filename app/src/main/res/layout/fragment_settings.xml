@@ -18,7 +18,7 @@
         </LinearLayout>
         <LinearLayout style="@style/Column.Card">
             <TextView style="@style/Body.Bold" android:drawableStart="@drawable/ic_info" android:text="@string/data" />
-            <TextView style="@style/Body" android:text="@string/demo_body" android:textColor="@color/muted"
+            <TextView style="@style/Body" android:text="@string/source_body" android:textColor="@color/muted"
                 android:layout_marginTop="12dp" android:lineSpacingExtra="4dp" />
         </LinearLayout>
     </LinearLayout>

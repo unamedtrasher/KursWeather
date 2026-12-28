@@ -1,6 +1,12 @@
 package ru.kurs.atmosfera
 
 import android.os.Bundle
+import androidx.core.view.isVisible
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.launch
+import ru.kurs.atmosfera.ui.Sync
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -35,6 +41,18 @@ class MainActivity : AppCompatActivity() {
             )
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             WindowInsetsCompat.CONSUMED
+        }
+        binding.retry.setOnClickListener { weather.refresh() }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                weather.state.collect { state ->
+                    binding.host.isVisible = state.cities.isNotEmpty()
+                    binding.bottom.isVisible = state.cities.isNotEmpty()
+                    binding.progress.isVisible = state.sync == Sync.LOADING
+                    binding.issue.isVisible = state.sync == Sync.FAILED
+                    binding.message.setText(if (state.cities.isEmpty()) R.string.offline else R.string.stale)
+                }
+            }
         }
         nav = (supportFragmentManager.findFragmentById(R.id.host) as NavHostFragment).navController
         binding.bottom.setupWithNavController(nav)

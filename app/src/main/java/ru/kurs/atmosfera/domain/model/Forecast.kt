@@ -11,8 +11,10 @@ data class Forecast(
     val wind: Double,
     val humidity: Int,
     val pressure: Int,
-    val uv: Int,
+    val uv: Int?,
     val sunrise: String,
     val sunset: String,
-    val hours: List<Hour>
+    val hours: List<Hour>,
+    val localTime: String = "",
+    val days: List<Day> = emptyList()
 )

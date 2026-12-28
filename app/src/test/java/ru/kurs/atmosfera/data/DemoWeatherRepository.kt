@@ -22,6 +22,8 @@ class DemoWeatherRepository : WeatherRepository {
     override val forecasts = MutableStateFlow(samples).asStateFlow()
     override val selectedId = selection.asStateFlow()
 
+    override suspend fun refresh() = Unit
+
     override fun select(cityId: String) {
         if (samples.any { it.cityId == cityId }) selection.value = cityId
     }

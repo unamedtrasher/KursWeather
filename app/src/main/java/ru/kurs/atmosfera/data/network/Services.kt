@@ -1,0 +1,38 @@
+package ru.kurs.atmosfera.data.network
+
+import okhttp3.OkHttpClient
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.http.GET
+import retrofit2.http.Header
+import retrofit2.http.Query
+import java.util.concurrent.TimeUnit
+
+interface OpenMeteoApi {
+    @GET("v1/forecast?current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m,surface_pressure&hourly=temperature_2m,weather_code,uv_index&daily=temperature_2m_min,temperature_2m_max,weather_code,sunrise,sunset&forecast_days=16&timezone=auto&wind_speed_unit=ms")
+    suspend fun forecast(
+        @Query("latitude") latitude: String,
+        @Query("longitude") longitude: String
+    ): List<WeatherResponse>
+}
+
+interface CityApi {
+    @GET("v1/city")
+    suspend fun find(@Query("name") name: String, @Header("X-Api-Key") key: String): List<CityResponse>
+}
+
+object Services {
+    private val client = OkHttpClient.Builder()
+        .callTimeout(25, TimeUnit.SECONDS)
+        .followRedirects(false)
+        .build()
+
+    private fun service(url: String) = Retrofit.Builder()
+        .baseUrl(url)
+        .client(client)
+        .addConverterFactory(GsonConverterFactory.create())
+        .build()
+
+    val weather by lazy { service("https://api.open-meteo.com/").create(OpenMeteoApi::class.java) }
+    val cities by lazy { service("https://api.api-ninjas.com/").create(CityApi::class.java) }
+}

@@ -8,9 +8,10 @@
                         android:drawableEnd="@drawable/ic_pin" />
                     <Space android:layout_width="0dp" android:layout_weight="1" android:layout_height="1dp" />
                     <TextView style="@style/Body.Small" android:background="@drawable/tint"
-                        android:padding="8dp" android:text="@string/demo" />
+                        android:id="@+id/refresh" android:minHeight="48dp" android:gravity="center"
+                        android:padding="10dp" android:text="@string/refresh" />
                 </LinearLayout>
-                <TextView style="@style/Body" android:text="@string/day" />
+                <TextView style="@style/Body" android:id="@+id/day" />
                 <TextView android:id="@+id/temperature" style="@style/Body" android:textSize="73sp"
                     android:includeFontPadding="false" android:letterSpacing="-0.06" />
                 <TextView android:id="@+id/condition" style="@style/Body.Bold" />
@@ -38,6 +39,7 @@
                     <TextView android:id="@+id/range" style="@style/Body.Bold" />
                 </LinearLayout>
             </LinearLayout>
+            <TextView style="@style/Body.Small" android:text="@string/source" android:layout_gravity="center" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

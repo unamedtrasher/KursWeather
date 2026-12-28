@@ -6,9 +6,9 @@
                 android:src="@drawable/ic_back" android:background="@drawable/card" android:contentDescription="@string/back" />
             <LinearLayout style="@style/Column" android:layout_width="0dp" android:layout_weight="1" android:gravity="center">
                 <TextView android:id="@+id/city" style="@style/Body.Bold" android:textSize="21sp" />
-                <TextView style="@style/Body.Small" android:text="@string/day" />
+                <TextView style="@style/Body.Small" android:id="@+id/day" />
             </LinearLayout>
-            <TextView style="@style/Body.Small" android:text="@string/demo" />
+            <TextView style="@style/Body.Small" android:text="@string/source" />
         </LinearLayout>
         <LinearLayout style="@style/Row">
             <LinearLayout style="@style/Column.Card" android:layout_width="0dp"

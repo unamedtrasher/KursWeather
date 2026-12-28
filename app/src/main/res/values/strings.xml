@@ -4,8 +4,15 @@
     <string name="cities">Города</string>
     <string name="my_cities">Мои города</string>
     <string name="settings">Настройки</string>
-    <string name="demo">Демо</string>
-    <string name="day">Среда, 17 июня</string>
+    <string name="retry">Повторить</string>
+    <string name="offline">Не удалось загрузить прогноз. Проверьте подключение к интернету.</string>
+    <string name="stale">Не удалось обновить прогноз. Показаны предыдущие данные.</string>
+    <string name="refresh">Обновить</string>
+    <string name="source">Open-Meteo</string>
+    <string name="snow">Снег</string>
+    <string name="fog">Туман</string>
+    <string name="storm">Гроза</string>
+    <string name="unknown">Нет данных</string>
     <string name="feels">Ощущается как %1$s</string>
     <string name="temp">%1$+d°</string>
     <string name="zero">0°</string>
@@ -16,7 +23,7 @@
     <string name="details">Подробнее</string>
     <string name="partly">Переменная облачность</string>
     <string name="clear">Ясно</string>
-    <string name="rain">Небольшой дождь</string>
+    <string name="rain">Дождь</string>
     <string name="cloudy">Облачно</string>
     <string name="today">Сегодня</string>
     <string name="wind">Ветер</string>
@@ -34,7 +41,7 @@
     <string name="fahrenheit">°F</string>
     <string name="units">Единицы измерения</string>
     <string name="data">Источник данных</string>
-    <string name="demo_body">Примеры на 17 июня для четырёх городов. Прогноз не обновляется через интернет.</string>
+    <string name="source_body">Прогноз предоставляет Open-Meteo. Время указано для выбранного города. Для обновления нажмите «Обновить» на экране погоды.</string>
     <string name="back">Назад</string>
     <string name="selected">Выбранный город</string>
 </resources>

@@ -12,6 +12,7 @@ import ru.kurs.atmosfera.ui.art
 class WeatherFragment : WeatherScreen(R.layout.fragment_weather) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         with(FragmentWeatherBinding.bind(view)) {
+            refresh.setOnClickListener { model.refresh() }
             forecast.setOnClickListener {
                 val nav = findNavController()
                 if (nav.currentDestination?.id == R.id.overview) nav.navigate(R.id.show_details)
@@ -19,6 +20,7 @@ class WeatherFragment : WeatherScreen(R.layout.fragment_weather) {
             observe { state ->
                 val data = state.current ?: return@observe
                 val unit = state.unit
+                day.text = localDate(data.localTime)
                 sky.setBackgroundResource(data.conditions.art.sky)
                 city.text = data.city
                 temperature.text = unit.format(data.temperature)
@@ -26,7 +28,7 @@ class WeatherFragment : WeatherScreen(R.layout.fragment_weather) {
                 feels.text = getString(R.string.feels, unit.format(data.feelsLike))
                 range.text = getString(R.string.span, unit.format(data.maximum), unit.format(data.minimum))
                 hours.removeAllViews()
-                data.hours.forEachIndexed { index, sample ->
+                data.hours.take(24).forEachIndexed { index, sample ->
                     with(HourItemBinding.inflate(layoutInflater, hours, true)) {
                         if (index == 0) root.setBackgroundResource(R.drawable.tint)
                         time.text = if (index == 0) getString(R.string.now) else getString(R.string.hour, sample.hour)
