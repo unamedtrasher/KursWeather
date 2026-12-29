@@ -1,4 +1,4 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView android:id="@+id/overviewScroll" xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent">
     <LinearLayout style="@style/Column">
             <LinearLayout android:id="@+id/sky" style="@style/Column" android:paddingStart="22dp" android:paddingEnd="22dp" android:paddingTop="22dp"
@@ -35,9 +35,11 @@
             <LinearLayout style="@style/Column.Card">
                 <LinearLayout style="@style/Row">
                     <TextView style="@style/Body.Bold" android:drawableStart="@drawable/ic_cal"
-                        android:id="@+id/rangeLabel" android:text="@string/today" android:layout_weight="1" android:layout_width="0dp" />
-                    <TextView android:id="@+id/range" style="@style/Body.Bold" />
+                        android:id="@+id/period" android:layout_weight="1" android:layout_width="0dp" />
+                    <TextView android:id="@+id/expand" style="@style/Body.Small" android:textColor="@color/accent"
+                        android:gravity="center" android:minHeight="48dp" android:paddingStart="8dp" />
                 </LinearLayout>
+                <LinearLayout style="@style/Column" android:id="@+id/days" />
             </LinearLayout>
             <TextView style="@style/Body.Small" android:text="@string/source" android:layout_gravity="center" />
         </LinearLayout>

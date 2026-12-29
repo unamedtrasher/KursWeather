@@ -13,6 +13,12 @@ import ru.kurs.atmosfera.domain.model.TemperatureUnit
 abstract class WeatherScreen(@LayoutRes layout: Int) : Fragment(layout) {
     protected val host get() = requireActivity() as MainActivity
     protected val model get() = host.weather
+    protected fun dateLabel(date: String, pattern: String = "EEEE, d MMMM"): String {
+        val locale = java.util.Locale.forLanguageTag("ru")
+        val parsed = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT).parse(date) ?: return date
+        return java.text.SimpleDateFormat(pattern, locale).format(parsed).replaceFirstChar { it.uppercase() }
+    }
+
 
     protected fun observe(render: (WeatherState) -> Unit) {
         viewLifecycleOwner.lifecycleScope.launch {

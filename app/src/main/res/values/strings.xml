@@ -49,4 +49,24 @@
     <string name="saved">Сохранено %1$s</string>
     <string name="local_hint">Время устройства. При следующем запуске прогноз откроется даже без сети.</string>
     <string name="cached_day">За %1$s</string>
+    <string name="period">Прогноз на %1$d дней</string>
+    <string name="all_days">Все дни  ›</string>
+    <string name="collapse">Свернуть</string>
+    <string name="tomorrow">Завтра</string>
+    <string name="pick_day">Выбрать день</string>
+    <string name="daily_chart">Температура за день</string>
+    <string name="dew">Точка росы %1$s</string>
+    <string name="duration">%1$d ч %2$02d мин</string>
+    <string name="rain_probability">Вероятность осадков %1$d%%</string>
+    <string name="no_hours">Для этой даты почасовых данных пока нет</string>
+    <string name="stable">Стабильное</string>
+    <string name="up">Растёт</string>
+    <string name="down">Снижается</string>
+    <string-array name="compass">
+        <item>Северный</item><item>Северо-восточный</item><item>Восточный</item><item>Юго-восточный</item>
+        <item>Южный</item><item>Юго-западный</item><item>Западный</item><item>Северо-западный</item>
+    </string-array>
+    <string-array name="uv_levels">
+        <item>Низкий</item><item>Умеренный</item><item>Высокий</item><item>Очень высокий</item><item>Экстремальный</item>
+    </string-array>
 </resources>
