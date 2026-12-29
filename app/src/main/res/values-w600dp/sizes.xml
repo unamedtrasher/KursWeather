@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="edge">64dp</dimen>
+    <dimen name="hero">380dp</dimen>
+</resources>
