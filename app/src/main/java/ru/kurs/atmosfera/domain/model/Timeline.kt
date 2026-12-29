@@ -15,6 +15,7 @@ fun daylightMinutes(sunrise: String?, sunset: String?): Int? {
     fun minutes(value: String?): Int? {
         val h = value?.substringBefore(':')?.toIntOrNull() ?: return null
         val m = value.substringAfter(':').toIntOrNull() ?: return null
+        if (value.length != 5 || value[2] != ':' || h !in 0..23 || m !in 0..59) return null
         return h * 60 + m
     }
     val start = minutes(sunrise) ?: return null

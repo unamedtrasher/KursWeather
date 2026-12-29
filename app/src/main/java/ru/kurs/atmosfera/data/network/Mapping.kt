@@ -18,12 +18,20 @@ fun Int.conditions() = when (this) {
     else -> Conditions.UNKNOWN
 }
 
+private val timestampPattern = Regex("""[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]""")
+
 fun WeatherResponse.toForecast(city: City): Forecast {
     val now = requireNotNull(current)
     val time = requireNotNull(now.time)
+    require(timestampPattern.matches(time))
     val byHour = requireNotNull(hourly)
     val byDay = requireNotNull(daily)
+    val calendar = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT).apply {
+        isLenient = false
+        timeZone = java.util.TimeZone.getTimeZone("UTC")
+    }
     val days = requireNotNull(byDay.time).mapIndexed { i, date ->
+        require(date.length == 10 && calendar.parse(date, java.text.ParsePosition(0)) != null)
         Day(date, byDay.temperature_2m_min?.getOrNull(i)?.roundToInt(),
             byDay.temperature_2m_max?.getOrNull(i)?.roundToInt(),
             byDay.weather_code?.getOrNull(i)?.conditions(),
@@ -33,6 +41,7 @@ fun WeatherResponse.toForecast(city: City): Forecast {
     val today = days.indexOfFirst { it.date == time.substringBefore('T') }
     require(today >= 0)
     val times = requireNotNull(byHour.time)
+    require(times.all { timestampPattern.matches(it) })
     val start = times.indexOf(time.take(13) + ":00")
     require(start >= 0)
     val temp = requireNotNull(now.temperature_2m).roundToInt()

@@ -93,7 +93,7 @@ class CitiesFragment : WeatherScreen(R.layout.fragment_cities) {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             isSaveEnabled = false
             setSingleLine()
-            hint = "API Key"
+            hint = getString(R.string.key_label)
             val pad = (24 * resources.displayMetrics.density).toInt()
             setPadding(pad, pad / 2, pad, pad / 2)
         }

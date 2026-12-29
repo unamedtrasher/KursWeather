@@ -205,4 +205,33 @@ class NetworkTest {
         assertEquals("sochi", ru.kurs.atmosfera.domain.model.starterMatches("Sochi").single().id)
         assertTrue(ru.kurs.atmosfera.domain.model.starterMatches("   ").isEmpty())
     }
+
+    @Test
+    fun invalidFutureDateCannotReplaceSavedWeather() = runBlocking {
+        val dao = TestDao()
+        val repo = repository(dao)
+        repo.refresh()
+        val saved = dao.forecasts()
+        val invalid = response.copy(daily = response.daily!!.copy(time = listOf("2026-12-28", "2026-02-30")))
+        val broken = OnlineWeatherRepository(object : OpenMeteoApi {
+            override suspend fun forecast(latitude: String, longitude: String) = List(4) { invalid }
+        }, dao)
+        assertTrue(runCatching { broken.refresh() }.isFailure)
+        assertEquals(saved, dao.forecasts())
+    }
+
+    @Test
+    fun invalidTimesAreRejected() {
+        val invalid = response.copy(current = response.current!!.copy(time = "2026-12-28T23:90"))
+        assertTrue(runCatching { invalid.toForecast(city) }.isFailure)
+        val hours = response.hourly!!.copy(time = listOf("2026-12-28T23:00", "2026-12-29T25:00"))
+        assertTrue(runCatching { response.copy(hourly = hours).toForecast(city) }.isFailure)
+    }
+
+    @Test
+    fun malformedSunTimesDoNotProduceDaylight() {
+        assertNull(ru.kurs.atmosfera.domain.model.daylightMinutes("08", "19:32"))
+        assertNull(ru.kurs.atmosfera.domain.model.daylightMinutes("08:60", "19:32"))
+        assertNull(ru.kurs.atmosfera.domain.model.daylightMinutes("06:30", "25:00"))
+    }
 }
