@@ -75,7 +75,7 @@ class CitiesFragment : WeatherScreen(R.layout.fragment_cities) {
                     remove.setOnClickListener {
                         MaterialAlertDialogBuilder(requireContext())
                             .setMessage(getString(R.string.remove_confirm, city.city))
-                            .setNegativeButton(android.R.string.cancel, null)
+                            .setNegativeButton(R.string.cancel_city, null)
                             .setPositiveButton(R.string.remove_city) { _, _ -> model.editCities(removeId = city.cityId) }
                             .show()
                     }
@@ -101,7 +101,7 @@ class CitiesFragment : WeatherScreen(R.layout.fragment_cities) {
             .setTitle(R.string.key_title)
             .setMessage(R.string.key_hint)
             .setView(input)
-            .setNegativeButton(android.R.string.cancel, null)
+            .setNegativeButton(R.string.cancel_city, null)
             .setPositiveButton(R.string.use_key) { _, _ ->
                 val key = input.text.toString().trim()
                 if (key.isNotEmpty()) {

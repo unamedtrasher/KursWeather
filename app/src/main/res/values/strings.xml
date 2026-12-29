@@ -79,8 +79,8 @@
     <string name="search">Найти</string>
     <string name="add_city">Добавить</string>
     <string name="remove_city">Удалить</string>
-    <string name="remove_label">Удалить город %1$s</string>
-    <string name="remove_confirm">Удалить %1$s и сохранённый прогноз?</string>
+    <string name="remove_label">Удалить город «%1$s»</string>
+    <string name="remove_confirm">Удалить город «%1$s» и сохранённый прогноз?</string>
     <string name="location">%1$s · %2$.3f°, %3$.3f°</string>
     <string name="no_match">Город не найден. Попробуйте название латиницей.</string>
     <string name="need_key">Нажмите «Ключ API» и введите ключ для поиска новых городов.</string>
@@ -94,4 +94,5 @@
     <string name="city_removed">Город удалён</string>
     <string name="remove_error">Не удалось удалить город</string>
     <string name="query_hint">Введите название города</string>
+    <string name="cancel_city">Отмена</string>
 </resources>
