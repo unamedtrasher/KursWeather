@@ -1,12 +1,10 @@
 package ru.kurs.atmosfera.ui
 
 import ru.kurs.atmosfera.domain.model.Forecast
-import ru.kurs.atmosfera.domain.model.TemperatureUnit
-import ru.kurs.atmosfera.domain.model.WindUnit
 import ru.kurs.atmosfera.domain.model.PressureUnit
+import ru.kurs.atmosfera.domain.model.TemperatureUnit
 import ru.kurs.atmosfera.domain.model.UpdateRate
-
-enum class Sync { LOADING, READY, FAILED, CACHED }
+import ru.kurs.atmosfera.domain.model.WindUnit
 
 data class WeatherState(
     val cities: List<Forecast>,

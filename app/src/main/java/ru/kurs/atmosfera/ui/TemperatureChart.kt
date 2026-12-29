@@ -10,43 +10,14 @@ import android.graphics.Shader
 import android.graphics.Typeface
 import android.util.AttributeSet
 import android.view.View
+import kotlin.math.roundToInt
 import ru.kurs.atmosfera.R
 import ru.kurs.atmosfera.domain.model.Hour
 import ru.kurs.atmosfera.domain.model.TemperatureUnit
-import kotlin.math.roundToInt
-import kotlin.math.sin
 
-private val blue = Color.rgb(56, 114, 255)
 private val amber = Color.rgb(255, 183, 51)
 
-class RangeBar(context: Context, attrs: AttributeSet) : View(context, attrs) {
-    private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        strokeCap = Paint.Cap.ROUND
-        strokeWidth = resources.displayMetrics.density * 5
-    }
-    private var start = 0f
-    private var end = 0f
-
-    fun setRange(low: Int, high: Int, minimum: Int, maximum: Int) {
-        val span = (maximum - minimum).coerceAtLeast(1)
-        start = (low - minimum).toFloat() / span
-        end = (high - minimum).toFloat() / span
-        invalidate()
-    }
-
-    override fun onDraw(canvas: Canvas) {
-        val y = height / 2f
-        val pad = paint.strokeWidth / 2
-        val length = width - 2 * pad
-        paint.shader = null
-        paint.color = context.getColor(R.color.tint)
-        canvas.drawLine(pad, y, width - pad, y, paint)
-        val x = pad + length * start
-        val right = pad + length * end
-        paint.shader = LinearGradient(x, y, maxOf(x + 1, right), y, Color.rgb(91, 174, 255), amber, Shader.TileMode.CLAMP)
-        if (start == end) canvas.drawPoint(x, y, paint) else canvas.drawLine(x, y, right, y, paint)
-    }
-}
+private val blue = Color.rgb(56, 114, 255)
 
 class TemperatureChart(context: Context, attrs: AttributeSet) : View(context, attrs) {
     private val density = resources.displayMetrics.density
@@ -130,34 +101,5 @@ class TemperatureChart(context: Context, attrs: AttributeSet) : View(context, at
                 canvas.drawCircle(x(i), y(i), (if (i == selected) 5f else 3f) * density, paint)
             }
         }
-    }
-}
-
-class DaylightArc(context: Context, attrs: AttributeSet) : View(context, attrs) {
-    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-    var fraction: Float? = null
-        set(value) {
-            field = value
-            invalidate()
-        }
-
-    override fun onDraw(canvas: Canvas) {
-        val d = resources.displayMetrics.density
-        val base = height - 5 * d
-        fun x(t: Float) = 10 * d + (width - 20 * d) * t
-        fun y(t: Float) = base - (base - 12 * d) * sin(t * Math.PI).toFloat()
-        val arc = Path().apply {
-            moveTo(x(0f), base)
-            for (i in 1..60) lineTo(x(i / 60f), y(i / 60f))
-        }
-        paint.color = context.getColor(R.color.sun_fill)
-        paint.style = Paint.Style.FILL
-        canvas.drawPath(arc, paint)
-        paint.color = amber
-        paint.strokeWidth = 2 * d
-        paint.style = Paint.Style.STROKE
-        canvas.drawPath(arc, paint)
-        paint.style = Paint.Style.FILL
-        fraction?.takeIf { it in 0f..1f }?.let { canvas.drawCircle(x(it), y(it), 7 * d, paint) }
     }
 }
