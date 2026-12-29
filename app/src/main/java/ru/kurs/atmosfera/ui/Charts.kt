@@ -39,7 +39,7 @@ class RangeBar(context: Context, attrs: AttributeSet) : View(context, attrs) {
         val pad = paint.strokeWidth / 2
         val length = width - 2 * pad
         paint.shader = null
-        paint.color = Color.rgb(228, 236, 248)
+        paint.color = context.getColor(R.color.tint)
         canvas.drawLine(pad, y, width - pad, y, paint)
         val x = pad + length * start
         val right = pad + length * end
@@ -110,11 +110,11 @@ class TemperatureChart(context: Context, attrs: AttributeSet) : View(context, at
             if (a - previous < 43 * density) continue
             previous = a
             val t = values[i].second
-            paint.color = Color.rgb(20, 44, 81)
+            paint.color = context.getColor(R.color.ink)
             paint.typeface = Typeface.DEFAULT_BOLD
             paint.textSize = 12 * density
             canvas.drawText(if (t > 0) "+$t°" else "$t°", a, b - 11 * density, paint)
-            paint.color = Color.rgb(81, 104, 136)
+            paint.color = context.getColor(R.color.muted)
             paint.typeface = Typeface.DEFAULT
             paint.textSize = 11 * density
             canvas.drawText(context.getString(R.string.hour, values[i].first), a, height - 9 * density, paint)
@@ -150,7 +150,7 @@ class DaylightArc(context: Context, attrs: AttributeSet) : View(context, attrs) 
             moveTo(x(0f), base)
             for (i in 1..60) lineTo(x(i / 60f), y(i / 60f))
         }
-        paint.color = Color.rgb(255, 245, 220)
+        paint.color = context.getColor(R.color.sun_fill)
         paint.style = Paint.Style.FILL
         canvas.drawPath(arc, paint)
         paint.color = amber

@@ -13,6 +13,9 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import ru.kurs.atmosfera.data.local.LocalPreferences
 import ru.kurs.atmosfera.domain.model.TemperatureUnit
+import ru.kurs.atmosfera.domain.model.PressureUnit
+import ru.kurs.atmosfera.domain.model.WindUnit
+import ru.kurs.atmosfera.domain.model.UpdateRate
 import ru.kurs.atmosfera.domain.repository.Choices
 
 class PreferencesTest {
@@ -34,9 +37,12 @@ class PreferencesTest {
             assertEquals(Choices(), it.choices.first())
             it.select("sochi")
             it.setUnit(TemperatureUnit.FAHRENHEIT)
+            it.setWind(WindUnit.KMH)
+            it.setPressure(PressureUnit.HPA)
+            it.setRate(UpdateRate.MANUAL)
         }
         open {
-            assertEquals(Choices("sochi", TemperatureUnit.FAHRENHEIT), it.choices.first())
+            assertEquals(Choices("sochi", TemperatureUnit.FAHRENHEIT, WindUnit.KMH, PressureUnit.HPA, UpdateRate.MANUAL), it.choices.first())
         }
     }
 }

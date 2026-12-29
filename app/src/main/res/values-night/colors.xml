@@ -1,0 +1,10 @@
+<resources>
+    <color name="ink">#EDF4FF</color>
+    <color name="accent">#9BBCFF</color>
+    <color name="muted">#B2C5E4</color>
+    <color name="page">#0D1729</color>
+    <color name="tint">#29436A</color>
+    <color name="surface">#192940</color>
+    <color name="sun_fill">#51412B</color>
+    <bool name="light_bars">false</bool>
+</resources>

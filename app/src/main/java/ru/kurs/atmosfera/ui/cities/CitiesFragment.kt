@@ -51,7 +51,7 @@ class CitiesFragment : WeatherScreen(R.layout.fragment_cities) {
                         results.removeAllViews()
                         result.results.forEach { city ->
                             with(SearchResultBinding.inflate(layoutInflater, results, true)) {
-                                title.text = city.name
+                                title.text = cityName(city.name)
                                 location.text = getString(R.string.location, city.country, city.latitude, city.longitude)
                                 add.setOnClickListener { model.editCities(city) }
                             }
@@ -64,17 +64,17 @@ class CitiesFragment : WeatherScreen(R.layout.fragment_cities) {
             binding.entries.removeAllViews()
             state.cities.forEach { city ->
                 with(CityItemBinding.inflate(layoutInflater, binding.entries, true)) {
-                    name.text = city.city
+                    name.text = cityName(city.city)
                     check.isVisible = city.cityId == state.selectedId
                     banner.setImageResource(city.conditions.art.banner)
                     temperature.text = state.unit.format(city.temperature)
                     condition.setText(city.conditions.art.title)
                     range.text = getString(R.string.span, state.unit.format(city.maximum), state.unit.format(city.minimum))
                     remove.isVisible = state.cities.size > 1
-                    remove.contentDescription = getString(R.string.remove_label, city.city)
+                    remove.contentDescription = getString(R.string.remove_label, cityName(city.city))
                     remove.setOnClickListener {
                         MaterialAlertDialogBuilder(requireContext())
-                            .setMessage(getString(R.string.remove_confirm, city.city))
+                            .setMessage(getString(R.string.remove_confirm, cityName(city.city)))
                             .setNegativeButton(R.string.cancel_city, null)
                             .setPositiveButton(R.string.remove_city) { _, _ -> model.editCities(removeId = city.cityId) }
                             .show()

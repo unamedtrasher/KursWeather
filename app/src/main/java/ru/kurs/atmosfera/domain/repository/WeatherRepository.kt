@@ -8,6 +8,7 @@ data class Snapshot(val forecasts: List<Forecast> = emptyList(), val savedAt: Lo
 
 interface WeatherRepository {
     val snapshot: StateFlow<Snapshot>
+    suspend fun restore()
     suspend fun refresh()
     suspend fun add(city: City): Boolean
     suspend fun remove(cityId: String): Boolean

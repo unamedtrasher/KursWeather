@@ -95,4 +95,23 @@
     <string name="remove_error">Не удалось удалить город</string>
     <string name="query_hint">Введите название города</string>
     <string name="cancel_city">Отмена</string>
+    <string name="appearance">Оформление</string>
+    <string name="light">Светлая</string>
+    <string name="dark">Тёмная</string>
+    <string name="system">Система</string>
+    <string name="language">Язык</string>
+    <string name="wind_speed">Скорость ветра</string>
+    <string name="speed_value">%1$.1f %2$s</string>
+    <string name="air_value">%1$d %2$s</string>
+    <string name="data_section">Данные</string>
+    <string name="update_rate">Обновление</string>
+    <string name="about">О приложении</string>
+    <string name="version">Атмосфера · 1.0</string>
+    <string name="about_body">Курсовая работа по разработке мобильных приложений.\n\nПрогноз погоды — Open-Meteo. Поиск городов — API Ninjas City. Время прогноза указано для выбранного города.\n\nАвтообновление работает, пока приложение открыто. В ручном режиме нажмите «Обновить» на экране погоды. Время сохранения указано по часам устройства.</string>
+    <string name="close">Закрыть</string>
+    <string name="provider">Погода от Open-Meteo</string>
+    <string-array name="languages"><item>Русский</item><item>English</item></string-array>
+    <string-array name="wind_units"><item>м/с</item><item>км/ч</item><item>мили/ч</item></string-array>
+    <string-array name="pressure_units"><item>мм рт. ст.</item><item>гПа</item></string-array>
+    <string-array name="rates"><item>Вручную</item><item>Каждые 30 минут</item><item>Каждый час</item><item>Каждые 3 часа</item></string-array>
 </resources>

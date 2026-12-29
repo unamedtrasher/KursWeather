@@ -7,18 +7,18 @@
     <LinearLayout style="@style/Column" android:padding="18dp" android:background="@drawable/shade">
         <LinearLayout style="@style/Row">
             <TextView android:id="@+id/name" android:layout_width="0dp" android:layout_weight="1" android:maxLines="2" android:ellipsize="end" style="@style/Body.Bold" android:textSize="21sp"
-                android:textColor="@color/surface" />
+                android:textColor="@android:color/white" />
             <ImageView android:id="@+id/check" android:layout_width="20dp" android:layout_height="20dp"
                 android:layout_marginEnd="10dp" android:src="@drawable/ic_check" android:contentDescription="@string/selected"
-                app:tint="@color/surface" />
+                app:tint="@android:color/white" />
             <TextView android:id="@+id/temperature" style="@style/Body"
-                android:textSize="36sp" android:textColor="@color/surface" />
+                android:textSize="36sp" android:textColor="@android:color/white" />
             <ImageButton android:id="@+id/remove" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_remove" android:background="?attr/selectableItemBackgroundBorderless" />
         </LinearLayout>
         <LinearLayout style="@style/Row" android:layout_marginTop="18dp">
             <TextView android:id="@+id/condition" style="@style/Body.Small" android:layout_width="0dp"
-                android:layout_weight="1" android:textColor="@color/surface" />
-            <TextView android:id="@+id/range" style="@style/Body.Small" android:textColor="@color/surface" />
+                android:layout_weight="1" android:textColor="@android:color/white" />
+            <TextView android:id="@+id/range" style="@style/Body.Small" android:textColor="@android:color/white" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

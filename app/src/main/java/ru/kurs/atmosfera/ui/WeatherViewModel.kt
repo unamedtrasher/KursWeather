@@ -6,6 +6,10 @@ import ru.kurs.atmosfera.domain.model.City
 import ru.kurs.atmosfera.domain.model.starterMatches
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import retrofit2.HttpException
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -22,6 +26,9 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import ru.kurs.atmosfera.domain.model.TemperatureUnit
+import ru.kurs.atmosfera.domain.model.WindUnit
+import ru.kurs.atmosfera.domain.model.PressureUnit
+import ru.kurs.atmosfera.domain.model.UpdateRate
 import ru.kurs.atmosfera.domain.repository.WeatherRepository
 
 data class CitySearch(
@@ -46,7 +53,7 @@ class WeatherViewModel(
     val state = combine(repository.snapshot, choices, status) { snapshot, prefs, sync ->
         val cities = snapshot.forecasts
         val id = cities.find { it.cityId == prefs.cityId }?.cityId ?: cities.firstOrNull()?.cityId.orEmpty()
-        WeatherState(cities, id, prefs.unit, sync, snapshot.savedAt)
+        WeatherState(cities, id, prefs.unit, sync, snapshot.savedAt, prefs.wind, prefs.pressure, prefs.rate)
     }
         .stateIn(
             viewModelScope,
@@ -54,12 +61,49 @@ class WeatherViewModel(
             WeatherState(emptyList(), "", TemperatureUnit.CELSIUS, Sync.LOADING)
         )
 
-    init {
-        refresh()
+    private var initialized = false
+    private var lastAttempt = 0L
+
+    suspend fun schedule() {
+        val firstLaunch = !initialized
+        if (firstLaunch) {
+            status.value = Sync.LOADING
+            try {
+                repository.restore()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                errors.trySend(Unit)
+            }
+            status.value = Sync.CACHED
+            initialized = true
+        }
+        var opening = firstLaunch
+        choices.map { it.rate }.distinctUntilChanged().collectLatest { rate ->
+            if (opening && rate != UpdateRate.MANUAL) refresh()
+            opening = false
+            while (true) {
+                val saved = repository.snapshot.value.savedAt
+                val now = System.currentTimeMillis()
+                val remaining = rate.nextDelay(maxOf(saved, lastAttempt), now) ?: break
+                if (remaining > 0) {
+                    delay(remaining)
+                } else {
+                    refresh()
+                    if (rate == UpdateRate.MANUAL) break
+                    delay(1000)
+                }
+            }
+        }
     }
+
+    fun setWind(value: WindUnit) = persist { preferences.setWind(value) }
+    fun setPressure(value: PressureUnit) = persist { preferences.setPressure(value) }
+    fun setRate(value: UpdateRate) = persist { preferences.setRate(value) }
 
     fun refresh() {
         if (status.value == Sync.LOADING) return
+        lastAttempt = System.currentTimeMillis()
         status.value = Sync.LOADING
         viewModelScope.launch {
             status.value = try {

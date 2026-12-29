@@ -1,7 +1,7 @@
 <ScrollView android:id="@+id/overviewScroll" xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent">
     <LinearLayout style="@style/Column">
-            <LinearLayout android:id="@+id/sky" style="@style/Column" android:paddingStart="22dp" android:paddingEnd="22dp" android:paddingTop="22dp"
+            <LinearLayout android:id="@+id/sky"  style="@style/Column" android:paddingStart="22dp" android:paddingEnd="22dp" android:paddingTop="22dp"
                 android:minHeight="@dimen/hero" android:paddingBottom="115dp">
                 <LinearLayout style="@style/Row">
                     <TextView android:id="@+id/city" style="@style/Body.Bold.Title"

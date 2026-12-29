@@ -13,8 +13,14 @@ import ru.kurs.atmosfera.domain.model.TemperatureUnit
 abstract class WeatherScreen(@LayoutRes layout: Int) : Fragment(layout) {
     protected val host get() = requireActivity() as MainActivity
     protected val model get() = host.weather
+    protected fun cityName(name: String): String {
+        if (resources.configuration.locales[0].language != "en") return name
+        val starter = ru.kurs.atmosfera.domain.model.starterCities.find { it.name == name }
+        return starter?.id?.replaceFirstChar { it.uppercase() } ?: name
+    }
+
     protected fun dateLabel(date: String, pattern: String = "EEEE, d MMMM"): String {
-        val locale = java.util.Locale.forLanguageTag("ru")
+        val locale = resources.configuration.locales[0]
         val parsed = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT).parse(date) ?: return date
         return java.text.SimpleDateFormat(pattern, locale).format(parsed).replaceFirstChar { it.uppercase() }
     }
@@ -35,7 +41,7 @@ abstract class WeatherScreen(@LayoutRes layout: Int) : Fragment(layout) {
         val date = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm", java.util.Locale.ROOT).apply {
             timeZone = java.util.TimeZone.getTimeZone("UTC")
         }.parse(time) ?: return time
-        return java.text.SimpleDateFormat("d MMMM, HH:mm", java.util.Locale.forLanguageTag("ru")).apply {
+        return java.text.SimpleDateFormat("d MMMM, HH:mm", resources.configuration.locales[0]).apply {
             timeZone = java.util.TimeZone.getTimeZone("UTC")
         }.format(date)
     }

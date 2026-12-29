@@ -54,7 +54,7 @@ class DetailsFragment : WeatherScreen(R.layout.fragment_details) {
         val data = state.current ?: return
         val target = data.days.find { it.date == selectedDate } ?: data.days.firstOrNull() ?: return
         selectedDate = target.date
-        city.text = data.city
+        city.text = cityName(data.city)
         day.text = dateLabel(target.date)
         val samples = data.onDate(target.date)
         val active = samples.preferred(selectedTime, data.currentHour)
@@ -103,9 +103,9 @@ class DetailsFragment : WeatherScreen(R.layout.fragment_details) {
         val moisture = if (current) data.humidity else sample?.humidity
         val millimeters = if (current) data.pressure else sample?.pressure
         val index = if (current) data.uv else sample?.uv
-        wind.text = speed?.let { getString(R.string.wind_value, it) } ?: "—"
+        wind.text = speed?.let { getString(R.string.speed_value, state.wind.convert(it), resources.getStringArray(R.array.wind_units)[state.wind.ordinal]) } ?: "—"
         humidity.text = moisture?.let { getString(R.string.humidity_value, it) } ?: "—"
-        pressure.text = millimeters?.let { getString(R.string.pressure_value, it) } ?: "—"
+        pressure.text = millimeters?.let { getString(R.string.air_value, state.pressure.convert(it), resources.getStringArray(R.array.pressure_units)[state.pressure.ordinal]) } ?: "—"
         uv.text = index?.toString() ?: "—"
         direction.text = sample?.direction?.let { resources.getStringArray(R.array.compass)[((it + 22) / 45) % 8] } ?: "—"
         dew.text = sample?.dew?.let { getString(R.string.dew, unit.format(it)) } ?: "—"

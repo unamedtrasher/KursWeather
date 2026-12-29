@@ -1,6 +1,8 @@
 package ru.kurs.atmosfera
 
 import android.os.Bundle
+import android.content.Context
+import ru.kurs.atmosfera.ui.Appearance
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -33,6 +35,10 @@ class MainActivity : AppCompatActivity() {
         ViewModelProvider(this, factory)[WeatherViewModel::class.java]
     }
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(Appearance(newBase).localized(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -48,6 +54,7 @@ class MainActivity : AppCompatActivity() {
         binding.retry.setOnClickListener { weather.refresh() }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { weather.schedule() }
                 launch {
                     weather.storageErrors.collect {
                         android.widget.Toast.makeText(this@MainActivity, R.string.storage_error, android.widget.Toast.LENGTH_LONG).show()

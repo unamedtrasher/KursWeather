@@ -44,7 +44,9 @@ class WeatherFragment : WeatherScreen(R.layout.fragment_weather) {
                 val unit = state.unit
                 day.text = localDate(data.localTime)
                 sky.setBackgroundResource(data.conditions.art.sky)
-                city.text = data.city
+                val dark = resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK == android.content.res.Configuration.UI_MODE_NIGHT_YES
+                sky.background.mutate().colorFilter = if (dark) android.graphics.PorterDuffColorFilter(0x940B1833.toInt(), android.graphics.PorterDuff.Mode.SRC_ATOP) else null
+                city.text = cityName(data.city)
                 temperature.text = unit.format(data.temperature)
                 condition.setText(data.conditions.art.title)
                 feels.text = getString(R.string.feels, unit.format(data.feelsLike))

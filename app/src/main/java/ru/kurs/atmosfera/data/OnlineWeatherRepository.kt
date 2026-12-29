@@ -22,15 +22,23 @@ class OnlineWeatherRepository(private val api: OpenMeteoApi, private val dao: We
     private val mutex = Mutex()
     override val snapshot = data.asStateFlow()
 
+    private suspend fun readCache() {
+        if (data.value.forecasts.isEmpty()) {
+            val rows = dao.forecasts()
+            if (rows.isNotEmpty()) {
+                data.value = Snapshot(rows.map { it.forecast }, rows.minOf { it.savedAt })
+            }
+        }
+    }
+
+    override suspend fun restore() = withContext(Dispatchers.IO) {
+        mutex.withLock { readCache() }
+    }
+
     override suspend fun refresh() = withContext(Dispatchers.IO) {
         mutex.withLock {
             val cities = dao.initialize(starterCities.mapIndexed { i, city -> CityRow(city, i) }).map { it.city }
-            if (data.value.forecasts.isEmpty()) {
-                val rows = dao.forecasts()
-                if (rows.isNotEmpty()) {
-                    data.value = Snapshot(rows.map { it.forecast }, rows.minOf { it.savedAt })
-                }
-            }
+            readCache()
             update(cities, null)
         }
     }
