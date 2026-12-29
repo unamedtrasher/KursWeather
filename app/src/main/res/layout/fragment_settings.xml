@@ -1,4 +1,4 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent">
     <LinearLayout style="@style/Column.Page">
         <TextView style="@style/Body.Bold.Title" android:text="@string/settings" android:layout_marginBottom="16dp" />
@@ -19,9 +19,9 @@
             <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/page" />
             <LinearLayout style="@style/Row" android:id="@+id/language" android:minHeight="56dp" android:paddingStart="3dp" android:paddingEnd="3dp">
                 <TextView style="@style/Body" android:textStyle="bold" android:text="@string/language"
-                    android:drawableStart="@drawable/ic_globe" android:layout_width="0dp" android:layout_weight="1" />
+                    app:drawableStartCompat="@drawable/ic_globe" android:layout_width="0dp" android:layout_weight="1" />
                 <TextView android:id="@+id/languageValue" style="@style/Body" android:gravity="end" android:textColor="@color/accent"
-                    android:drawableEnd="@drawable/ic_next" android:maxWidth="170dp" />
+                    app:drawableEndCompat="@drawable/ic_next" android:maxWidth="170dp" />
             </LinearLayout>
         </LinearLayout>
         <TextView style="@style/Body.Small" android:textStyle="bold" android:text="@string/units"
@@ -29,7 +29,7 @@
         <LinearLayout style="@style/Column.Card" android:padding="12dp">
             <LinearLayout style="@style/Row" android:id="@+id/units" android:minHeight="56dp" android:paddingStart="3dp" android:paddingEnd="3dp">
                 <TextView style="@style/Body" android:textStyle="bold" android:text="@string/temperature"
-                    android:drawableStart="@drawable/ic_temp" android:layout_width="0dp" android:layout_weight="1" />
+                    app:drawableStartCompat="@drawable/ic_temp" android:layout_width="0dp" android:layout_weight="1" />
                 <LinearLayout style="@style/Row" android:background="@drawable/tint" android:padding="4dp" android:layout_width="130dp">
                 <TextView android:id="@+id/celsius" style="@style/Body" android:text="@string/celsius" android:gravity="center"
                     android:layout_width="0dp" android:layout_weight="1" android:minHeight="42dp" android:textSize="14sp"
@@ -42,16 +42,16 @@
             <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/page" />
             <LinearLayout style="@style/Row" android:id="@+id/wind" android:minHeight="56dp" android:paddingStart="3dp" android:paddingEnd="3dp">
                 <TextView style="@style/Body" android:textStyle="bold" android:text="@string/wind_speed"
-                    android:drawableStart="@drawable/ic_wind" android:layout_width="0dp" android:layout_weight="1" />
+                    app:drawableStartCompat="@drawable/ic_wind" android:layout_width="0dp" android:layout_weight="1" />
                 <TextView android:id="@+id/windValue" style="@style/Body" android:gravity="end" android:textColor="@color/accent"
-                    android:drawableEnd="@drawable/ic_next" android:maxWidth="170dp" />
+                    app:drawableEndCompat="@drawable/ic_next" android:maxWidth="170dp" />
             </LinearLayout>
             <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/page" />
             <LinearLayout style="@style/Row" android:id="@+id/pressure" android:minHeight="56dp" android:paddingStart="3dp" android:paddingEnd="3dp">
                 <TextView style="@style/Body" android:textStyle="bold" android:text="@string/pressure"
-                    android:drawableStart="@drawable/ic_gauge" android:layout_width="0dp" android:layout_weight="1" />
+                    app:drawableStartCompat="@drawable/ic_gauge" android:layout_width="0dp" android:layout_weight="1" />
                 <TextView android:id="@+id/pressureValue" style="@style/Body" android:gravity="end" android:textColor="@color/accent"
-                    android:drawableEnd="@drawable/ic_next" android:maxWidth="170dp" />
+                    app:drawableEndCompat="@drawable/ic_next" android:maxWidth="170dp" />
             </LinearLayout>
         </LinearLayout>
         <TextView style="@style/Body.Small" android:textStyle="bold" android:text="@string/data_section"
@@ -59,15 +59,15 @@
         <LinearLayout style="@style/Column.Card" android:padding="12dp">
             <LinearLayout style="@style/Row" android:id="@+id/interval" android:minHeight="56dp" android:paddingStart="3dp" android:paddingEnd="3dp">
                 <TextView style="@style/Body" android:textStyle="bold" android:text="@string/update_rate"
-                    android:drawableStart="@drawable/ic_clock" android:layout_width="0dp" android:layout_weight="1" />
+                    app:drawableStartCompat="@drawable/ic_clock" android:layout_width="0dp" android:layout_weight="1" />
                 <TextView android:id="@+id/intervalValue" style="@style/Body" android:gravity="end" android:textColor="@color/accent"
-                    android:drawableEnd="@drawable/ic_next" android:maxWidth="170dp" />
+                    app:drawableEndCompat="@drawable/ic_next" android:maxWidth="170dp" />
             </LinearLayout>
             <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/page" />
             <LinearLayout style="@style/Row" android:id="@+id/about" android:minHeight="56dp" android:paddingStart="3dp" android:paddingEnd="3dp">
                 <TextView style="@style/Body" android:textStyle="bold" android:text="@string/about"
-                    android:drawableStart="@drawable/ic_info" android:layout_width="0dp" android:layout_weight="1" />
-                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_next" />
+                    app:drawableStartCompat="@drawable/ic_info" android:layout_width="0dp" android:layout_weight="1" />
+                <ImageView android:contentDescription="@null" android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_next" />
             </LinearLayout>
         </LinearLayout>
         <TextView style="@style/Body.Small" android:layout_gravity="center" android:text="@string/version" />

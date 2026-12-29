@@ -1,4 +1,4 @@
-<ScrollView android:id="@+id/detailScroll" xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/detailScroll" xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent">
     <LinearLayout style="@style/Column.Page">
         <LinearLayout style="@style/Row" android:layout_marginBottom="18dp">
@@ -12,7 +12,7 @@
                 android:src="@drawable/ic_cal" android:background="@drawable/card" android:contentDescription="@string/pick_day" />
         </LinearLayout>
         <LinearLayout style="@style/Column.Card" android:layout_marginBottom="8dp">
-            <TextView style="@style/Body.Bold" android:text="@string/daily_chart" android:drawableStart="@drawable/ic_graph" />
+            <TextView style="@style/Body.Bold" android:text="@string/daily_chart" app:drawableStartCompat="@drawable/ic_graph" />
             <ru.kurs.atmosfera.ui.TemperatureChart android:id="@+id/chart" android:layout_width="match_parent"
                 android:layout_height="132dp" />
             <HorizontalScrollView android:id="@+id/timeline" android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -21,40 +21,40 @@
             </HorizontalScrollView>
             <TextView style="@style/Body" android:id="@+id/summary" android:layout_marginTop="10dp" />
         </LinearLayout>
-        <LinearLayout style="@style/Row">
+        <LinearLayout android:baselineAligned="false" style="@style/Row">
             <LinearLayout style="@style/Column.Card" android:layout_width="0dp"
                 android:layout_weight="1" android:layout_margin="4dp" android:padding="13dp">
-                <TextView style="@style/Body.Small" android:drawableStart="@drawable/ic_wind" android:text="@string/wind" />
+                <TextView style="@style/Body.Small" app:drawableStartCompat="@drawable/ic_wind" android:text="@string/wind" />
                 <TextView android:id="@+id/wind" style="@style/Body.Bold" android:textSize="20sp"
                     android:layout_marginTop="6dp" />
                 <TextView style="@style/Body.Small" android:id="@+id/direction" android:layout_marginTop="5dp" />
             </LinearLayout>
             <LinearLayout style="@style/Column.Card" android:layout_width="0dp"
                 android:layout_weight="1" android:layout_margin="4dp" android:padding="13dp">
-                <TextView style="@style/Body.Small" android:drawableStart="@drawable/ic_drop" android:text="@string/humidity" />
+                <TextView style="@style/Body.Small" app:drawableStartCompat="@drawable/ic_drop" android:text="@string/humidity" />
                 <TextView android:id="@+id/humidity" style="@style/Body.Bold" android:textSize="20sp"
                     android:layout_marginTop="6dp" />
                 <TextView style="@style/Body.Small" android:id="@+id/dew" android:layout_marginTop="5dp" />
             </LinearLayout>
         </LinearLayout>
-        <LinearLayout style="@style/Row">
+        <LinearLayout android:baselineAligned="false" style="@style/Row">
             <LinearLayout style="@style/Column.Card" android:layout_width="0dp"
                 android:layout_weight="1" android:layout_margin="4dp" android:padding="13dp">
-                <TextView style="@style/Body.Small" android:drawableStart="@drawable/ic_gauge" android:text="@string/pressure" />
+                <TextView style="@style/Body.Small" app:drawableStartCompat="@drawable/ic_gauge" android:text="@string/pressure" />
                 <TextView android:id="@+id/pressure" style="@style/Body.Bold" android:textSize="20sp"
                     android:layout_marginTop="6dp" />
                 <TextView style="@style/Body.Small" android:id="@+id/trend" android:layout_marginTop="5dp" />
             </LinearLayout>
             <LinearLayout style="@style/Column.Card" android:layout_width="0dp"
                 android:layout_weight="1" android:layout_margin="4dp" android:padding="13dp">
-                <TextView style="@style/Body.Small" android:drawableStart="@drawable/ic_sun" android:text="@string/uv" />
+                <TextView style="@style/Body.Small" app:drawableStartCompat="@drawable/ic_sun" android:text="@string/uv" />
                 <TextView android:id="@+id/uv" style="@style/Body.Bold" android:textSize="20sp"
                     android:layout_marginTop="6dp" />
                 <TextView style="@style/Body.Small" android:id="@+id/level" android:layout_marginTop="5dp" />
             </LinearLayout>
         </LinearLayout>
         <LinearLayout style="@style/Column.Card" android:layout_margin="4dp">
-            <TextView style="@style/Body.Bold" android:drawableStart="@drawable/ic_sun" android:text="@string/sunlight" />
+            <TextView style="@style/Body.Bold" app:drawableStartCompat="@drawable/ic_sun" android:text="@string/sunlight" />
             <LinearLayout style="@style/Row" android:layout_marginTop="8dp">
                 <LinearLayout style="@style/Column" android:layout_width="wrap_content">
                     <TextView style="@style/Body.Small" android:text="@string/sunrise" />

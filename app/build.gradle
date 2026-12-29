@@ -7,6 +7,7 @@ plugins {
 android {
     namespace 'ru.kurs.atmosfera'
     compileSdk 36
+    bundle { language { enableSplit = false } }
     buildFeatures { viewBinding true }
 
     defaultConfig {

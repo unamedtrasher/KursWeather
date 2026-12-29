@@ -13,7 +13,7 @@
                 app:tint="@android:color/white" />
             <TextView android:id="@+id/temperature" style="@style/Body"
                 android:textSize="36sp" android:textColor="@android:color/white" />
-            <ImageButton android:id="@+id/remove" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_remove" android:background="?attr/selectableItemBackgroundBorderless" />
+            <ImageButton android:contentDescription="@string/remove_city" android:id="@+id/remove" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_remove" android:background="?attr/selectableItemBackgroundBorderless" />
         </LinearLayout>
         <LinearLayout style="@style/Row" android:layout_marginTop="18dp">
             <TextView android:id="@+id/condition" style="@style/Body.Small" android:layout_width="0dp"

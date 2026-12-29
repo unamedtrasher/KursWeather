@@ -8,16 +8,16 @@
     <string name="offline">Не удалось загрузить прогноз. Проверьте подключение к интернету.</string>
     <string name="stale">Не удалось обновить. Показан сохранённый прогноз.</string>
     <string name="refresh">Обновить</string>
-    <string name="source">Open-Meteo</string>
+    <string name="source" translatable="false">Open-Meteo</string>
     <string name="snow">Снег</string>
     <string name="fog">Туман</string>
     <string name="storm">Гроза</string>
     <string name="unknown">Нет данных</string>
     <string name="feels">Ощущается как %1$s</string>
-    <string name="temp">%1$+d°</string>
-    <string name="zero">0°</string>
-    <string name="span">↑ %1$s　↓ %2$s</string>
-    <string name="hour">%1$02d:00</string>
+    <string name="temp" translatable="false">%1$+d°</string>
+    <string name="zero" translatable="false">0°</string>
+    <string name="span" translatable="false">↑ %1$s　↓ %2$s</string>
+    <string name="hour" translatable="false">%1$02d:00</string>
     <string name="now">Сейчас</string>
     <string name="hourly">По часам</string>
     <string name="details">Подробнее</string>
@@ -30,25 +30,18 @@
     <string name="humidity">Влажность</string>
     <string name="pressure">Давление</string>
     <string name="uv">УФ-индекс</string>
-    <string name="wind_value">%1$.1f м/с</string>
-    <string name="humidity_value">%1$d%%</string>
-    <string name="pressure_value">%1$d мм рт. ст.</string>
+    <string name="humidity_value" translatable="false">%1$d%%</string>
     <string name="sunlight">Световой день</string>
     <string name="sunrise">Восход</string>
     <string name="sunset">Закат</string>
     <string name="temperature">Температура</string>
-    <string name="celsius">°C</string>
-    <string name="fahrenheit">°F</string>
+    <string name="celsius" translatable="false">°C</string>
+    <string name="fahrenheit" translatable="false">°F</string>
     <string name="units">Единицы измерения</string>
-    <string name="data">Источник данных</string>
-    <string name="source_body">Прогноз предоставляет Open-Meteo. Время указано для выбранного города. Для обновления нажмите «Обновить» на экране погоды.</string>
     <string name="back">Назад</string>
     <string name="selected">Выбранный город</string>
     <string name="storage_error">Не удалось прочитать или сохранить настройки</string>
-    <string name="local_copy">Прогноз без интернета</string>
     <string name="saved">Сохранено %1$s</string>
-    <string name="local_hint">Время устройства. При следующем запуске прогноз откроется даже без сети.</string>
-    <string name="cached_day">За %1$s</string>
     <string name="period">Прогноз на %1$d дней</string>
     <string name="all_days">Все дни  ›</string>
     <string name="collapse">Свернуть</string>
@@ -81,7 +74,7 @@
     <string name="remove_city">Удалить</string>
     <string name="remove_label">Удалить город «%1$s»</string>
     <string name="remove_confirm">Удалить город «%1$s» и сохранённый прогноз?</string>
-    <string name="location">%1$s · %2$.3f°, %3$.3f°</string>
+    <string name="location" translatable="false">%1$s · %2$.3f°, %3$.3f°</string>
     <string name="no_match">Город не найден. Попробуйте название латиницей.</string>
     <string name="need_key">Нажмите «Ключ API» и введите ключ для поиска новых городов.</string>
     <string name="invalid_key">Проверьте ключ API Ninjas и права доступа к City API.</string>
@@ -101,8 +94,8 @@
     <string name="system">Система</string>
     <string name="language">Язык</string>
     <string name="wind_speed">Скорость ветра</string>
-    <string name="speed_value">%1$.1f %2$s</string>
-    <string name="air_value">%1$d %2$s</string>
+    <string name="speed_value" translatable="false">%1$.1f %2$s</string>
+    <string name="air_value" translatable="false">%1$d %2$s</string>
     <string name="data_section">Данные</string>
     <string name="update_rate">Обновление</string>
     <string name="about">О приложении</string>
@@ -110,7 +103,7 @@
     <string name="about_body">Курсовая работа по разработке мобильных приложений.\n\nПрогноз погоды — Open-Meteo. Поиск городов — API Ninjas City. Время прогноза указано для выбранного города.\n\nАвтообновление работает, пока приложение открыто. В ручном режиме нажмите «Обновить» на экране погоды. Время сохранения указано по часам устройства.</string>
     <string name="close">Закрыть</string>
     <string name="provider">Погода от Open-Meteo</string>
-    <string-array name="languages"><item>Русский</item><item>English</item></string-array>
+    <string-array name="languages" translatable="false"><item>Русский</item><item>English</item></string-array>
     <string-array name="wind_units"><item>м/с</item><item>км/ч</item><item>мили/ч</item></string-array>
     <string-array name="pressure_units"><item>мм рт. ст.</item><item>гПа</item></string-array>
     <string-array name="rates"><item>Вручную</item><item>Каждые 30 минут</item><item>Каждый час</item><item>Каждые 3 часа</item></string-array>
