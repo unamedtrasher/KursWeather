@@ -1,5 +1,12 @@
 package ru.kurs.atmosfera.ui
 
+import ru.kurs.atmosfera.R
+import ru.kurs.atmosfera.data.CityDirectory
+import ru.kurs.atmosfera.domain.model.City
+import ru.kurs.atmosfera.domain.model.starterMatches
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.Job
+import retrofit2.HttpException
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CancellationException
@@ -17,9 +24,16 @@ import kotlinx.coroutines.flow.stateIn
 import ru.kurs.atmosfera.domain.model.TemperatureUnit
 import ru.kurs.atmosfera.domain.repository.WeatherRepository
 
+data class CitySearch(
+    val results: List<City> = emptyList(),
+    val message: Int? = null,
+    val busy: Boolean = false
+)
+
 class WeatherViewModel(
     private val repository: WeatherRepository,
-    private val preferences: WeatherPreferences
+    private val preferences: WeatherPreferences,
+    private val directory: CityDirectory
 ) : ViewModel() {
     private val errors = Channel<Unit>(Channel.CONFLATED)
     val storageErrors = errors.receiveAsFlow()
@@ -75,5 +89,83 @@ class WeatherViewModel(
 
     fun setUnit(value: TemperatureUnit) {
         persist { preferences.setUnit(value) }
+    }
+    private var apiKey = ""
+    val hasKey get() = apiKey.isNotEmpty()
+    private var searchJob: Job? = null
+    private val searchState = MutableStateFlow(CitySearch())
+    val lookup = searchState.asStateFlow()
+
+    fun changeKey(value: String) {
+        apiKey = value.trim()
+        resetSearch()
+    }
+
+    fun resetSearch() {
+        searchJob?.cancel()
+        if (searchJob != null || !lookup.value.busy) searchState.value = CitySearch()
+        searchJob = null
+    }
+
+    fun search(query: String) {
+        if (lookup.value.busy) return
+        val term = query.trim()
+        val local = starterMatches(term)
+        val saved = state.value.cities
+        val available = local.filter { city -> saved.none { it.cityId == city.id } }
+        when {
+            term.isEmpty() -> searchState.value = CitySearch(message = R.string.query_hint)
+            available.isNotEmpty() -> searchState.value = CitySearch(available)
+            local.isNotEmpty() || saved.any { it.city.equals(term, true) } ->
+                searchState.value = CitySearch(message = R.string.exists)
+            !hasKey -> searchState.value = CitySearch(message = R.string.need_key)
+            else -> {
+                searchState.value = CitySearch(busy = true)
+                searchJob = viewModelScope.launch {
+                    searchState.value = try {
+                        val matches = directory.find(term, apiKey)
+                        if (matches.isEmpty()) CitySearch(message = R.string.no_match) else CitySearch(matches)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: HttpException) {
+                        CitySearch(message = when (e.code()) {
+                            401, 403 -> R.string.invalid_key
+                            429 -> R.string.quota
+                            else -> R.string.search_error
+                        })
+                    } catch (_: Exception) {
+                        CitySearch(message = R.string.search_error)
+                    }
+                }
+            }
+        }
+    }
+
+    fun editCities(city: City? = null, removeId: String? = null) {
+        if (lookup.value.busy) return
+        searchJob = null
+        searchState.value = CitySearch(busy = true)
+        viewModelScope.launch {
+            val result = try {
+                if (city != null) {
+                    if (repository.add(city)) {
+                        status.value = Sync.READY
+                        R.string.city_saved
+                    } else R.string.exists
+                } else {
+                    val id = requireNotNull(removeId)
+                    val selected = state.value.selectedId
+                    if (repository.remove(id)) {
+                        if (selected == id) select(repository.snapshot.value.forecasts.first().cityId)
+                        R.string.city_removed
+                    } else R.string.last_city
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                if (city != null) R.string.add_error else R.string.remove_error
+            }
+            searchState.value = CitySearch(message = result)
+        }
     }
 }

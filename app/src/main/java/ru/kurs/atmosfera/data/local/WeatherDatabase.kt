@@ -55,6 +55,15 @@ abstract class WeatherDao {
         return cities()
     }
 
+    @Query("DELETE FROM cities WHERE id = :id AND (SELECT COUNT(*) FROM cities) > 1")
+    abstract suspend fun remove(id: String): Int
+
+    @Transaction
+    open suspend fun addWithForecast(row: CityRow, forecasts: List<ForecastRow>) {
+        insertCities(listOf(row))
+        save(forecasts)
+    }
+
     @Query("SELECT forecasts.* FROM forecasts JOIN cities ON cityId = id ORDER BY position")
     abstract suspend fun forecasts(): List<ForecastRow>
 

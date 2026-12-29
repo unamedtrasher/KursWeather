@@ -138,4 +138,71 @@ class NetworkTest {
         assertEquals(Conditions.UNKNOWN, 100.conditions())
         assertEquals(Conditions.RAIN, 63.conditions())
     }
+    private fun repository(dao: TestDao) = OnlineWeatherRepository(object : OpenMeteoApi {
+        override suspend fun forecast(latitude: String, longitude: String) =
+            List(latitude.split(',').size) { response }
+    }, dao)
+
+    @Test
+    fun cityListPersistsAndLastCityCannotBeDeleted() = runBlocking {
+        val dao = TestDao()
+        val repo = repository(dao)
+        repo.refresh()
+        for (id in listOf("izhevsk", "sochi", "kazan")) assertTrue(repo.remove(id))
+        assertFalse(repo.remove("moscow"))
+        assertEquals("moscow", dao.forecasts().single().cityId)
+        val reopened = repository(dao)
+        reopened.refresh()
+        assertEquals("moscow", reopened.snapshot.value.forecasts.single().cityId)
+        assertTrue(reopened.add(city))
+        assertFalse(reopened.add(city))
+        assertEquals(listOf("moscow", "izhevsk"), dao.cities().map { it.city.id })
+        assertEquals(2, dao.forecasts().size)
+    }
+
+    @Test
+    fun failedAdditionKeepsBothTablesUnchanged() = runBlocking {
+        val dao = TestDao()
+        repository(dao).refresh()
+        val before = dao.forecasts()
+        val broken = OnlineWeatherRepository(object : OpenMeteoApi {
+            override suspend fun forecast(latitude: String, longitude: String) = emptyList<WeatherResponse>()
+        }, dao)
+        assertTrue(runCatching { broken.add(City("new", "Berlin", 52.52, 13.41, "DE")) }.isFailure)
+        assertEquals(4, dao.cities().size)
+        assertEquals(before, dao.forecasts())
+    }
+
+    @Test
+    fun apiCityCanBeAddedAndRestored() = runBlocking {
+        val dao = TestDao()
+        val repo = repository(dao)
+        repo.refresh()
+        val directory = CityDirectory(object : CityApi {
+            override suspend fun find(name: String, key: String) =
+                listOf(CityResponse(name, 52.52, 13.41, "DE"))
+        })
+        val result = directory.find("Berlin", "test").single()
+        assertTrue(repo.add(result))
+        assertFalse(repo.add(result))
+        val next = repository(dao)
+        next.refresh()
+        assertEquals("Berlin", next.snapshot.value.forecasts.last().city)
+        assertEquals("DE", dao.cities().last().city.country)
+    }
+
+    @Test
+    fun singleAndMultipleWeatherResponsesHaveSameShape() {
+        val type = com.google.gson.reflect.TypeToken.getParameterized(List::class.java, WeatherResponse::class.java).type
+        val body = Gson().toJson(response)
+        assertEquals(listOf(response), Services.gson.fromJson<List<WeatherResponse>>(body, type))
+        assertEquals(listOf(response, response), Services.gson.fromJson<List<WeatherResponse>>("[$body,$body]", type))
+    }
+
+    @Test
+    fun starterLookupUsesRussianOrLatinNames() {
+        assertEquals("sochi", ru.kurs.atmosfera.domain.model.starterMatches(" сочИ ").single().id)
+        assertEquals("sochi", ru.kurs.atmosfera.domain.model.starterMatches("Sochi").single().id)
+        assertTrue(ru.kurs.atmosfera.domain.model.starterMatches("   ").isEmpty())
+    }
 }

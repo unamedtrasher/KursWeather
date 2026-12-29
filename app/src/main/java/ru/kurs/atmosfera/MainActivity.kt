@@ -27,7 +27,7 @@ class MainActivity : AppCompatActivity() {
         val factory = viewModelFactory {
             initializer {
                 val container = (application as AtmosferaApp).container
-                WeatherViewModel(container.weather, container.preferences)
+                WeatherViewModel(container.weather, container.preferences, container.cities)
             }
         }
         ViewModelProvider(this, factory)[WeatherViewModel::class.java]

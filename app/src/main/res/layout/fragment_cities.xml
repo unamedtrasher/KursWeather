@@ -1,7 +1,28 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent">
     <LinearLayout style="@style/Column.Page">
-        <TextView style="@style/Body.Bold.Title" android:text="@string/my_cities" android:layout_marginBottom="16dp" />
+        <LinearLayout style="@style/Row" android:layout_marginBottom="12dp">
+            <TextView style="@style/Body.Bold.Title" android:text="@string/my_cities"
+                android:layout_width="0dp" android:layout_weight="1" />
+            <TextView android:id="@+id/key" style="@style/Body" android:text="@string/key_label"
+                android:padding="12dp" android:minHeight="48dp" android:background="@drawable/card"
+                android:textColor="@color/accent" />
+        </LinearLayout>
+        <LinearLayout style="@style/Row" android:background="@drawable/card" android:padding="6dp">
+            <EditText android:id="@+id/query" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:minHeight="48dp" android:padding="10dp"
+                android:imeOptions="actionSearch" android:inputType="textCapWords" android:maxLength="80"
+                android:background="@null" android:textSize="16sp" android:hint="@string/find_city"
+                android:textColor="@color/ink" android:textColorHint="@color/muted" />
+            <Button android:id="@+id/search" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/search" />
+        </LinearLayout>
+        <ProgressBar android:id="@+id/busy" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true"
+            android:visibility="gone" />
+        <TextView android:id="@+id/feedback" style="@style/Body" android:layout_marginTop="10dp"
+            android:accessibilityLiveRegion="polite" android:visibility="gone" />
+        <LinearLayout android:id="@+id/results" style="@style/Column" android:layout_marginTop="12dp" />
         <LinearLayout android:id="@+id/entries" style="@style/Column" />
     </LinearLayout>
 </ScrollView>

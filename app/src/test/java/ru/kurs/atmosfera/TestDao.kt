@@ -11,7 +11,14 @@ class TestDao : WeatherDao() {
     override suspend fun cities() = places
 
     override suspend fun insertCities(rows: List<CityRow>) {
-        places = rows
+        places = places + rows
+    }
+
+    override suspend fun remove(id: String): Int {
+        if (places.size <= 1 || places.none { it.city.id == id }) return 0
+        places = places.filterNot { it.city.id == id }
+        cache = cache.filterNot { it.cityId == id }
+        return 1
     }
 
     override suspend fun forecasts() = cache

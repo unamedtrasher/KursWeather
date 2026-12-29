@@ -69,4 +69,29 @@
     <string-array name="uv_levels">
         <item>Низкий</item><item>Умеренный</item><item>Высокий</item><item>Очень высокий</item><item>Экстремальный</item>
     </string-array>
+    <string name="key_label">Ключ API</string>
+    <string name="key_set">Ключ API ✓</string>
+    <string name="key_title">Ключ API Ninjas</string>
+    <string name="key_hint">Вставьте ключ из профиля API Ninjas. Он нужен для поиска новых городов и хранится в памяти до завершения процесса.</string>
+    <string name="use_key">Применить</string>
+    <string name="forget_key">Забыть</string>
+    <string name="find_city">Найти город</string>
+    <string name="search">Найти</string>
+    <string name="add_city">Добавить</string>
+    <string name="remove_city">Удалить</string>
+    <string name="remove_label">Удалить город %1$s</string>
+    <string name="remove_confirm">Удалить %1$s и сохранённый прогноз?</string>
+    <string name="location">%1$s · %2$.3f°, %3$.3f°</string>
+    <string name="no_match">Город не найден. Попробуйте название латиницей.</string>
+    <string name="need_key">Нажмите «Ключ API» и введите ключ для поиска новых городов.</string>
+    <string name="invalid_key">Проверьте ключ API Ninjas и права доступа к City API.</string>
+    <string name="quota">Лимит запросов исчерпан. Попробуйте позже.</string>
+    <string name="search_error">Не удалось найти город. Проверьте подключение и повторите поиск.</string>
+    <string name="add_error">Не удалось загрузить прогноз. Список не изменился.</string>
+    <string name="exists">Город уже в списке</string>
+    <string name="last_city">Оставьте хотя бы один город</string>
+    <string name="city_saved">Город добавлен</string>
+    <string name="city_removed">Город удалён</string>
+    <string name="remove_error">Не удалось удалить город</string>
+    <string name="query_hint">Введите название города</string>
 </resources>
